@@ -1,0 +1,15 @@
+{
+  "name": "ubuntu-glass-ui",
+  "private": true,
+  "type": "module",
+  "description": "Dev tooling only. The GNOME Shell extension itself has no npm dependencies.",
+  "scripts": {
+    "lint": "eslint --no-error-on-unmatched-pattern src",
+    "check": "bash src/scripts/check.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0"
+  }
+}
