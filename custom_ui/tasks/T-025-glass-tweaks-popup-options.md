@@ -9,7 +9,7 @@ depends_on: [T-019, T-022, T-026]
 # T-025: Glass Tweaks — popup motion options to experiment with
 
 ## What
-The Glass Tweaks app (`/home/luma/Downloads/tweaks/`, GTK 4 + libadwaita, outside `custom_ui/`)
+The Glass Tweaks app (`<repo>/`, GTK 4 + libadwaita, outside `custom_ui/`)
 builds its Glass UI sliders from the extension's own `TOKEN_SPEC` through
 `app/glass_tweaks/backend/appearance_helper.js`, so the **Liquid motion** slider added by T-019
 appears in its **Motion** section by itself. Sliders cannot express a choice, so this task adds
@@ -31,7 +31,7 @@ sliders (same `appearance.encode()` / `_write()` path). Nothing else changes.
 ## Before you start
 - Read `plan/P-08-liquid-popups.md` (D1 and the "Update after T-018" line), `docs/decisions/ADR-007-liquid-popups.md`
   ("Curve"), and the T-019 Report (names of `POPUP_CURVE_STYLES`, `popupCurve`, `popupMorph`).
-- Read in `/home/luma/Downloads/tweaks`: `README.md` (what each page does), `app/glass_tweaks/backend/appearance_helper.js`,
+- Read in `<repo>`: `README.md` (what each page does), `app/glass_tweaks/backend/appearance_helper.js`,
   `app/glass_tweaks/backend/appearance.py` (`Snapshot`, `load`, `encode`, `with_value`,
   `without_section`), `app/glass_tweaks/ui/glass_page.py` (`_build_slider_groups`, `_slider_row`,
   `_apply_snapshot`, `_reset_section`), `tests/test_appearance.py` (test style).
@@ -71,7 +71,7 @@ sliders (same `appearance.encode()` / `_write()` path). Nothing else changes.
 5. Tests in `tests/test_appearance.py` (no GTK window needed): `encode`/`with_value`/`without_section`
    keep `popupCurve`/`popupMorph` handling (Reset of `motion` drops both; other sections keep them); `Snapshot`
    built without the new fields still works. Run the project's existing test command (see the
-   test files; plain `python3 -m unittest` or `pytest` from `/home/luma/Downloads/tweaks`, whichever
+   test files; plain `python3 -m unittest` or `pytest` from `<repo>`, whichever
    the repo already uses) and the helper by hand:
    ```bash
    gjs -m app/glass_tweaks/backend/appearance_helper.js "$PWD/custom_ui/src/extension" glass-dark '[]' '{}' balanced | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['popupCurves'], d['values'])"
@@ -82,7 +82,7 @@ sliders (same `appearance.encode()` / `_write()` path). Nothing else changes.
 7. Do **not** open the app against the live desktop settings. The picker is checked by the user
    (below), or in a nested session only if the existing scripts already support the app there.
 
-## Files allowed to change (all under `/home/luma/Downloads/tweaks/`)
+## Files allowed to change (all under `<repo>/`)
 - `app/glass_tweaks/backend/appearance_helper.js`, `app/glass_tweaks/backend/appearance.py`
 - `app/glass_tweaks/ui/glass_page.py`
 - `tests/test_appearance.py`, `README.md`

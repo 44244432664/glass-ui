@@ -136,7 +136,7 @@ validation useful after safely relocating a generated theme.
 
 ## CLI usage and exit codes
 
-Validate a generated theme from `/home/luma/Downloads/cursor`:
+Validate a generated theme from `<repo>/cursor`:
 
 ```bash
 .venv/bin/python scripts/cursor_theme.py validate \
@@ -165,7 +165,7 @@ Theme validation failed: ...
 Run Task 10 tests:
 
 ```bash
-cd /home/luma/Downloads/cursor
+cd <repo>/cursor
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \
   -s scripts/tests -p 'test_validation.py' -v
 ```

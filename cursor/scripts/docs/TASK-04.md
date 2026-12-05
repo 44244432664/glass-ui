@@ -42,7 +42,7 @@ because an unrelated ancestor has a name such as `output`.
 
 ## Python usage
 
-From `/home/luma/Downloads/cursor`:
+From `<repo>/cursor`:
 
 ```bash
 PYTHONPATH=scripts .venv/bin/python - <<'PY'
@@ -67,7 +67,7 @@ Expected inventory:
 Run all tests:
 
 ```bash
-cd /home/luma/Downloads/cursor
+cd <repo>/cursor
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \
   -s scripts/tests -p 'test_*.py' -v
 ```

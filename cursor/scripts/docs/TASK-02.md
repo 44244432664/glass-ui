@@ -43,7 +43,7 @@ The command returns:
 
 ## Running diagnostics
 
-From `/home/luma/Downloads/cursor`:
+From `<repo>/cursor`:
 
 ```bash
 python3 scripts/cursor_theme.py doctor

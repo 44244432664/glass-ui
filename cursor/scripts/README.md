@@ -78,7 +78,7 @@ Every command accepts absolute paths and the scripts resolve their own project
 location. For example, from any different working directory:
 
 ```bash
-PROJECT_ROOT="/home/luma/Downloads/tweaks/cursor"
+PROJECT_ROOT="<repo>/cursor"
 bash "$PROJECT_ROOT/scripts/bootstrap.sh" --check
 "$PROJECT_ROOT/.venv/bin/python" \
   "$PROJECT_ROOT/scripts/cursor_theme.py" doctor

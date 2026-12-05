@@ -166,7 +166,7 @@ Actual accepting of file selections is in the user checklist below.
 Live install/enable and fresh A/B completed on 2026-12-04; see
 [the live report](benchmarks/2026-12-04-phase1.md). P-01 remains approved and
 tasks remain in review until independent/user visual/manual sign-off. Backup:
-`/home/luma/gnome-ui-backup-20261204-000620`.
+`~/gnome-ui-backup-20261204-000620`.
 
 After the user's single final-gate approval, install:
 `bash src/scripts/install.sh --live --confirm`, then the user logs out/in on
@@ -222,7 +222,7 @@ and run the live A/B benchmark. Preserve the baseline's workload conditions
       `nestedGeometry.js` PASS (top-edge picks, 7 px pill border, work area, fullscreen,
       Overview); 0 errors from our code. Not checked: text contrast while hovering (highlight
       lightens the pill; same as before). **Installed live 2026-12-04 ~02:00** (backup
-      `/home/luma/gnome-ui-backup-20261204-015957`). **Live after re-login 02:01:** ACTIVE, dock +
+      `~/gnome-ui-backup-20261204-015957`). **Live after re-login 02:01:** ACTIVE, dock +
       panel sections in the live stylesheet with the 0.42 / 0.39 values, no errors in the journal.
       **User visual approval 2026-12-04: "Looks good".**
 - [x] Prefs slider/reset/reset-all; profile/preset/module switch; close/reopen sync
@@ -248,7 +248,7 @@ and run the live A/B benchmark. Preserve the baseline's workload conditions
 
 Emergency exit: `gnome-extensions disable ubuntu-glass@Luma`.
 Full rollback after installation:
-`bash src/scripts/rollback.sh /home/luma/gnome-ui-backup-20261204-000620`, then log
+`bash src/scripts/rollback.sh ~/gnome-ui-backup-20261204-000620`, then log
 out/in. It prints subtree restores for review and never loads the whole GNOME
 settings tree. Rollback dry-run is recorded in T-016; real live uninstall is
 untested because this build has not been installed live.
@@ -261,10 +261,10 @@ its schema is compiled. The extension remains disabled until the user's
 logout/login. Waiting for their return before enable, journal checks and A/B.
 The single final-gate authorization persists; no repeat approval is required.
 
-Fresh pre-install backup: `/home/luma/gnome-ui-backup-20261204-003604`.
+Fresh pre-install backup: `~/gnome-ui-backup-20261204-003604`.
 Rollback for this installation:
 `gnome-extensions disable ubuntu-glass@Luma`, then
-`bash src/scripts/rollback.sh /home/luma/gnome-ui-backup-20261204-003604`, then
+`bash src/scripts/rollback.sh ~/gnome-ui-backup-20261204-003604`, then
 user logout/login. Previous pre-install-only status above is historical.
 
 ### Live verification complete (2026-12-04)
@@ -286,9 +286,9 @@ lifecycle lines, no project warning/error. All six backed-up dconf subtrees,
 own profile/preset settings and display state unchanged. Final enabled set adds
 only our UUID. Extension left ACTIVE. No user checklist box above is auto-ticked.
 
-Backup immediately before enable: `/home/luma/gnome-ui-backup-20261204-004006`.
+Backup immediately before enable: `~/gnome-ui-backup-20261204-004006`.
 Emergency exit: `gnome-extensions disable ubuntu-glass@Luma`.
-Full rollback: `bash src/scripts/rollback.sh /home/luma/gnome-ui-backup-20261204-004006`,
+Full rollback: `bash src/scripts/rollback.sh ~/gnome-ui-backup-20261204-004006`,
 then user logout/login. If restoring the original master gate, after disabling
 our UUID run `gsettings set org.gnome.shell disable-user-extensions true`.
 

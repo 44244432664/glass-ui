@@ -8,7 +8,7 @@ transparency, and Linux cursor aliases.
 
 ## 1. Inspect the input and reference files
 
-- Inspect `/home/luma/Downloads/cursor`, especially:
+- Inspect `<repo>/cursor`, especially:
   - `virtual singer animated/` for the desired output and naming reference.
   - `wincur/` for the original Windows sets and `install.inf` mappings.
   - `N25 animated/` for extracted image references.
@@ -62,7 +62,7 @@ scripts/
 ### `bootstrap.sh`
 
 - Resolve the project root independently of the current directory.
-- Create or reuse `/home/luma/Downloads/cursor/.venv`.
+- Create or reuse `<repo>/cursor/.venv`.
 - Check imports using the virtual-environment interpreter.
 - Install missing Python packages into the virtual environment.
 - Check native tools/libraries separately.

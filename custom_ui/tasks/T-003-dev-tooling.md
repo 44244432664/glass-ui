@@ -22,7 +22,7 @@ system-wide. The user pre-approved this (project-local only; no prompt).
 ## Steps
 1. Run (pre-approved; project-local only):
    ```bash
-   cd /home/luma/Downloads/custom_ui
+   cd <repo>/custom_ui
    npm install --save-dev eslint@^9 @eslint/js@^9 globals@^15
    .venv/bin/pip install shellcheck-py
    ```

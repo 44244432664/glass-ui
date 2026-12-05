@@ -135,7 +135,7 @@ results without weakening their publication boundaries.
 
 ## CLI usage
 
-From `/home/luma/Downloads/cursor`, convert all five source sets:
+From `<repo>/cursor`, convert all five source sets:
 
 ```bash
 .venv/bin/python scripts/cursor_theme.py batch \
@@ -172,7 +172,7 @@ Run all focused Task 12 tests, including the real 85-cursor conversion, with
 the project environment:
 
 ```bash
-cd /home/luma/Downloads/cursor
+cd <repo>/cursor
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover \
   -s scripts/tests -p 'test_batch_pipeline.py' -v
 ```

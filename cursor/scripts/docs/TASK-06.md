@@ -59,7 +59,7 @@ applying an ANI sequence.
 
 ## CLI usage
 
-Inspect one set from `/home/luma/Downloads/cursor`:
+Inspect one set from `<repo>/cursor`:
 
 ```bash
 .venv/bin/python scripts/cursor_theme.py inspect "wincur/VS"
@@ -80,7 +80,7 @@ missing input.
 Run Task 06 tests:
 
 ```bash
-cd /home/luma/Downloads/cursor
+cd <repo>/cursor
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \
   -s scripts/tests -p 'test_cursor_metadata.py' -v
 ```

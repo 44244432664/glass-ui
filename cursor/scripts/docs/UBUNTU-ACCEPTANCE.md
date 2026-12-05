@@ -44,7 +44,7 @@ Overall result: PASS / FAIL
 
 ## 1. Automated prerequisites
 
-From `/home/luma/Downloads/cursor`:
+From `<repo>/cursor`:
 
 ```bash
 bash scripts/bootstrap.sh --check

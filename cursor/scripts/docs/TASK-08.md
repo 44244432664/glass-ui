@@ -63,7 +63,7 @@ five-jiffy delay (`83.333... ms`) to `83 ms`, a difference of approximately
 ## Python API examples
 
 Run with the project virtual environment from
-`/home/luma/Downloads/cursor`:
+`<repo>/cursor`:
 
 ```python
 from pathlib import Path
@@ -104,7 +104,7 @@ Task 08 conversion tests require the project virtual environment because the
 system Python intentionally does not contain the conversion dependencies:
 
 ```bash
-cd /home/luma/Downloads/cursor
+cd <repo>/cursor
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover \
   -s scripts/tests -p 'test_converter.py' -v
 ```

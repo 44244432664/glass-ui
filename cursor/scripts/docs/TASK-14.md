@@ -140,7 +140,7 @@ approval gate and followed by restoration.
 
 ## Running Task 14 tests
 
-From `/home/luma/Downloads/cursor`:
+From `<repo>/cursor`:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover \
