@@ -27,6 +27,7 @@ for p in win2xcur win2xcur-0.2.1.dist-info wand Wand-0.6.13.dist-info numpy nump
     cp_clean "$sp/$p" "$app/vendor/"
 done
 cp "$here/README.md" "$app/"
+mkdir -p "$app/licenses"; cp "$here/LICENSE" "$app/licenses/LICENSE"; cp "$here"/licenses/* "$app/licenses/"
 
 cat > "$appdir/AppRun" <<'RUN'
 #!/usr/bin/env bash

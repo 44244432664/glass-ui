@@ -16,6 +16,8 @@ Ubuntu 24.04 ships everything it needs, apart from the three converter packages 
 
 ## Build the AppImage
 
+The ready-made file is in `releases/`; run `chmod +x` on it if needed. To rebuild:
+
 ```bash
 # needs appimagetool on PATH, mksquashfs, rsync, ImageMagick, and a populated .venv
 packaging/build-appimage.sh      # -> dist/Glass_Tweaks-<version>-x86_64.AppImage
@@ -155,8 +157,10 @@ redistributing.
 | `main` | Source: the app, Glass UI extension, cursor converter wrapper, tests | **MIT** (`LICENSE`) |
 | `appimage` | `main` + `packaging/` to build an AppImage that bundles win2xcur, Wand and NumPy | **GPL-3.0-or-later** (`LICENSE`) |
 
-No AppImage binary is committed; build it with `packaging/build-appimage.sh` on the
-`appimage` branch (needs `appimagetool` on `PATH`, `mksquashfs`, `rsync`, ImageMagick and a
+The built AppImage is committed on the `appimage` branch only, as
+`releases/Glass_Tweaks-0.1.0-x86_64.AppImage` (GPL-3.0-or-later; it carries its license texts
+inside, under `opt/glass-tweaks/licenses/`, and in `licenses/` here). `main` has no binary. To rebuild it, use
+`packaging/build-appimage.sh` on the `appimage` branch (needs `appimagetool` on `PATH`, `mksquashfs`, `rsync`, ImageMagick and a
 populated `.venv`). Cursor image sets (`cursors/windows`, `cursors/local`) are not in the repo:
 they are third-party artwork whose licenses are unknown.
 
