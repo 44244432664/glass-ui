@@ -1,0 +1,5 @@
+# Tested Python dependencies for Ubuntu 24.04 / Python 3.12.
+# Native MagickWand and Xcursor libraries are checked separately by `doctor`.
+win2xcur==0.2.1
+Wand==0.6.13
+numpy==1.26.4

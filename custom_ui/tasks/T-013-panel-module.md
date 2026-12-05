@@ -2,7 +2,7 @@
 id: T-013
 title: Panel module (glass button pills inside the floating bar)
 plan: P-01
-status: approved
+status: review
 depends_on: [T-012]
 ---
 
@@ -84,7 +84,7 @@ borders, the same trick Yaru uses. No behaviour changes.
 - `docs/compatibility.md`
 
 ## Acceptance
-- [ ] `bash src/scripts/check.sh` passes
+- [x] `bash src/scripts/check.sh` passes
 - [ ] Nested checks in step 5 pass (results logged; anything failing listed as open)
 - [ ] Top-edge click still works for Activities, clock and status area
 - [ ] No behaviour change in panel menus or keyboard navigation
@@ -94,7 +94,26 @@ borders, the same trick Yaru uses. No behaviour changes.
 `git revert` the commit (T-012's capsule stays), or set `module-panel` false.
 
 ## Log
+- 2026-12-03: Continue the approved Phase 1 tasks at the user's request, sequentially; dependencies stay in review pending separate sign-off. Touch the listed tokens, panel CSS/tests and compatibility docs. Risk: border insets could affect button content; validate top-edge picks and stock restoration nested. No live changes; rollback: module-panel=false or disable the extension.
 <!-- implementer appends: date, what was done, decisions, problems -->
 
 ## Report
 <!-- filled from AGENT/templates/report.md when moving to review -->
+
+### Report: T-013
+
+**Summary:** Token-driven inset hover/focus and active pills added using Yaru's transparent-border technique.
+
+**Files changed:** Listed token module, panel CSS and panel CSS tests.
+
+**Checked statically only:** CSS uses unchanged panel/button actors; no settings outside our schema. Full checks and runtime results consolidated in T-016.
+
+**Not verified (needs the user):** Appearance, keyboard focus, menus and tray icon readability; see T-016 handoff.
+
+**Performance:** Event-driven CSS only; no new timer. No performance claim.
+
+**Rollback:** Set module-panel=false; runtime teardown will be checked in T-016.
+
+- 2026-12-04 follow-up evidence: three nested cycles read St border-top=7px and
+  all three top-edge reactive picks passed. No errors from the panel module.
+  Visual hover/focus, menus and keyboard navigation still need the T-016 checklist.

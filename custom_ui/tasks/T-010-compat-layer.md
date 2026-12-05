@@ -2,7 +2,7 @@
 id: T-010
 title: Compat layer v1 (shell version, selectors, Ubuntu Dock + panel adapters)
 plan: P-01
-status: approved
+status: review
 depends_on: [T-007, T-017]
 ---
 
@@ -210,16 +210,41 @@ goes here and nowhere else. It provides:
 - `docs/compatibility.md` (one line)
 
 ## Acceptance
-- [ ] `bash src/scripts/check.sh` passes
-- [ ] `grep -rn "dashtodock\|panel-button\|#panel\|ubuntu-dock@" src/extension --include=*.js` finds hits **only** in `lib/compat/`
-- [ ] Nested: no errors; no "untested" warning on 46.0
-- [ ] 2× enable/disable cycles clean (`extension-state-changed` handler disconnected: after disable, toggling Ubuntu Dock, if possible, logs nothing from us)
+- [x] `bash src/scripts/check.sh` passes
+- [x] `grep -rn "dashtodock\|panel-button\|#panel\|ubuntu-dock@" src/extension --include=*.js` finds hits **only** in `lib/compat/`
+- [x] Nested: no errors; no "untested" warning on 46.0
+- [x] 2× enable/disable cycles clean (`extension-state-changed` handler disconnected: after disable, toggling Ubuntu Dock, if possible, logs nothing from us)
 
 ## Rollback
 `git revert` the commit. Nested only.
 
 ## Log
 <!-- implementer appends: date, what was done, decisions, problems -->
+- 2026-12-03: compat files written as specified; `panel.js` is 30 lines. Optional Ubuntu Dock
+  disable test not run (session-mode extension; would need debug logging). Instead verified that
+  the `extension-state-changed` handler is disconnected by code reading (`disable()` disconnects
+  the stored id) and that 2 cycles produce no errors.
 
 ## Report
-<!-- filled from AGENT/templates/report.md when moving to review -->
+### Report: T-010
+
+**Summary:** `lib/compat/` (selectors, shell version, Ubuntu Dock adapter with live state,
+panel adapter, `Compat` facade). Wired before ThemeManager; disable order modules → theme → compat.
+
+**Files changed:** `lib/compat/{selectors,shell,ubuntuDock,panel,index}.js`, `extension.js`,
+`docs/compatibility.md` (one line).
+
+**Verified:** check.sh 6/6 PASS. Foreign-name grep: hits only in `lib/compat/`. Nested: no
+`ubuntu-glass:compat` "untested" warning on 46.0; `ubuntu-dock@ubuntu.com` State ACTIVE;
+2× enable/disable clean.
+
+**Checked statically only:** signal disconnect in `UbuntuDockAdapter.disable()`.
+
+**Not verified:** Ubuntu Dock enable/disable flip in nested (optional step skipped; see Log).
+T-011 verifies the dock module turns on with the dock present.
+
+**Performance:** one signal handler on `Main.extensionManager`; no timers.
+
+**Rollback:** delete `lib/compat/`, revert `extension.js`. Nested only.
+
+**Open issues:** none.

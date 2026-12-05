@@ -2,7 +2,7 @@
 id: T-007
 title: Extension skeleton (metadata, core, schema v1, test harness)
 plan: P-01
-status: approved
+status: review
 depends_on: [T-001, T-002, T-003, T-004, T-005, T-006]
 ---
 
@@ -486,9 +486,9 @@ It is *not* run in a shell yet. T-017 adds the scripts to run it nested.
 - `src/tests/{assert,run,listeners.test,scope.test,moduleInfo.test}.js`
 
 ## Acceptance
-- [ ] `bash src/scripts/check.sh` exits 0 with all six checks PASS
-- [ ] `gjs -m src/tests/run.js` prints ≥ 12 `ok` lines and `0 failed`
-- [ ] No `imports.` usage, no top-level side effects (`grep -rn "imports\.\|GLib.idle_add\|connect(" src/extension --include=*.js` and check every hit is inside a method)
+- [x] `bash src/scripts/check.sh` exits 0 with all six checks PASS
+- [x] `gjs -m src/tests/run.js` prints ≥ 12 `ok` lines and `0 failed` (15 ok)
+- [x] No `imports.` usage, no top-level side effects (`grep -rn "imports\.\|GLib.idle_add\|connect(" src/extension --include=*.js` and check every hit is inside a method)
 - [ ] Lifecycle test: done in T-017 (first nested run). Mark "needs T-017" here.
 
 ## Rollback
@@ -496,6 +496,29 @@ It is *not* run in a shell yet. T-017 adds the scripts to run it nested.
 
 ## Log
 <!-- implementer appends: date, what was done, decisions, problems -->
+- 2026-12-03: started. P-00 tasks are in `review`, not `done`; the user's instruction "implement
+  phase 1" (2026-12-03) takes precedence (AGENTS.md §2), so Phase 1 starts on top of them.
+- 2026-12-03: all files written as specified. Added one extra test (`removeSource twice is safe`)
+  and one (`module settings keys are unique`). check.sh: 6/6 PASS, 15 tests ok.
 
 ## Report
-<!-- filled from AGENT/templates/report.md when moving to review -->
+### Report: T-007
+
+**Summary:** Extension skeleton: metadata (UUID `ubuntu-glass@Luma`, shell 46), schema v1,
+core (logger, listeners, Scope, moduleInfo, registry, ModuleManager), wiring-only
+`extension.js`, and a plain-gjs unit-test harness.
+
+**Files changed:** exactly the files listed under "Files allowed to change".
+
+**Verified:** `bash src/scripts/check.sh` → eslint, shellcheck, metadata, schemas, unit-tests
+(15 passed, 0 failed), pack all PASS.
+
+**Checked statically only:** no `imports.` usage; every `connect(` / `idle_add` is inside a method.
+
+**Not verified:** lifecycle in a shell: needs T-017 (first nested run).
+
+**Performance:** no idle work (no module registered yet).
+
+**Rollback:** delete the files listed above; nothing is installed. Tested: n/a.
+
+**Open issues:** none.

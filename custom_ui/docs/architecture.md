@@ -1,6 +1,6 @@
 # Architecture — Ubuntu Glass UI
 
-Status: **draft** (written with P-00/P-01, 2026-12-03). Update in the same change
+Status: Phase 1 implementation available for review (2026-12-04); live enable/A/B verified; visual/manual acceptance pending. Update in the same change
 that makes it wrong (`AGENT/rules/03-workflow.md` §5).
 
 Goal of this design: the look can change (user preferences, presets, new phases)
@@ -14,6 +14,7 @@ of change touches **one** well-known place.
 | User tweaks the look | Preferences (GSettings), no code | radius 16 → 12, glass alpha, animation speed |
 | New look / preset | `lib/theme/presets.js` (built-in) or user preset JSON | "Caelestia dark", "Subtle" |
 | New design token | `lib/theme/tokens.js` + the CSS fragment that uses it | add `dockIconGap` |
+| Popup motion | `lib/theme/popupMotion.js` + tokens | liquid amount, curves, water-drop phases (`popupOpenMs`, `POPUP_DROP`) |
 | Restyle one surface | that surface's `lib/<module>/css.js` | dock hover highlight |
 | GNOME / Ubuntu Dock renames an actor or class | `lib/compat/` only | `.dash-background` renamed |
 | New GNOME version | `lib/compat/`, `metadata.json` `shell-version`, `docs/compatibility.md` | GNOME 46 → 48 |
@@ -31,8 +32,8 @@ src/
 │   ├── schemas/org.gnome.shell.extensions.ubuntu-glass.gschema.xml
 │   └── lib/
 │       ├── core/                 # moduleManager.js, scope.js (cleanup), logger.js
-│       ├── theme/                # PURE: tokens.js, profiles.js, presets.js, resolve.js, migrate.js
-│       ├── style/                # themeManager.js: CSS fragments → generated stylesheet
+│       ├── theme/                # PURE: tokens.js, profiles.js, presets.js, resolve.js, migrate.js, glass.js
+│       ├── style/                # themeManager.js: CSS fragments → generated stylesheet; glassCss.js
 │       ├── compat/               # ALL version- / Ubuntu-Dock-specific lookups
 │       │   ├── shell.js          # version + feature detection
 │       │   ├── selectors.js      # every foreign CSS selector / actor name we depend on
@@ -40,8 +41,11 @@ src/
 │       │   └── panel.js
 │       ├── dock/                 # module: index.js (enable/disable), css.js (fragment)
 │       ├── panel/                # module: index.js, css.js, background actor
+│       ├── popups/               # module: liquid top-bar menus (P-08): index.js (open/close, water-drop open/close, menu-switch morph on High), ease.js
+│       ├── terminal/             # module: GNOME Terminal glass outside the shell (ADR-006):
+│       │                         #   profile.js (Terminal GSettings), gtkFiles.js (gtk.css block), css.js (PURE)
 │       └── (windows/ animations/ effects/ … added by later phases)
-├── scripts/                      # inspect-environment.sh, backup.sh, install.sh, uninstall.sh, rollback.sh, benchmark.sh
+├── scripts/                      # inspect-environment.sh, backup.sh, install.sh, rollback.sh, benchmark.sh
 └── tests/                        # gjs unit tests for lib/theme (no running shell needed)
 ```
 
@@ -86,6 +90,12 @@ ThemeManager: concat → write $XDG_CACHE_HOME/ubuntu-glass/theme-<hash>.css
               → St.Theme.load_stylesheet(); unload the previous file
 ```
 
+Two glass families share the palette: the **bar capsule and dock** use the lifted
+`glass*` tokens (vertical gradient, rim, drop shadow; `theme/glass.js` + `style/glassCss.js`),
+while the **drop-down menus** keep the plain `surfaceAlpha` / `borderAlpha` / `shadow*`
+tokens. Top-bar pills use `panelPillLift` + `panelPillAlpha`; `resolve.js` raises the pill
+alpha (then dims the lift) until text over capsule + pill meets AA over white and black.
+
 Regeneration triggers (event-driven, coalesced into one idle callback): our
 settings changed, a module toggled, `St.Settings` `enable-animations` changed
 (durations go to 0 for reduced motion), and the St theme context `changed`.
@@ -93,7 +103,7 @@ On `changed`, ThemeManager only *checks* that its file is still among the theme'
 stylesheets and re-loads it if missing. Loading a sheet itself emits `changed`, so a blind
 reload would loop.
 
-Idle cost: zero. Nothing runs until one of those events fires.
+The implementation is event-driven, with no periodic idle timer. Actual CPU/GPU/RSS cost has not been compared live against baseline; see the Phase 1 verification report.
 
 ## 5. Settings (one source of truth)
 
@@ -135,3 +145,33 @@ presets, so a preset exported today still loads after a token rename.
 | 5 | P-05 | Quick Settings, notifications, Overview, light + wallpaper palette | |
 | 6 | P-06 | dynamic blur, morphing (opt-in, High) | benchmark gated |
 | 7 | P-07 | hardening, packaging, rollback docs | |
+| 5/6 | P-08 | liquid top-bar menus: `lib/popups/` (grow from the bar, overshoot, content fade, pull-up; menu-to-menu morph on High; water-drop open, the default since amendment A1) | feature plan; tokens `popupLiquid`/`popupCurve`/`popupMorph`/`popupOpenMs`; verified nested by `nestedPopups.js` (T-024, T-026) |
+
+**Popups ownership (T-026).** GNOME owns each menu's BoxPointer (its opacity, translation, visibility,
+input muting). The popups module owns the glass inside it: scale, translation **and opacity** (opacity since
+the water drop; `resetGlass()` restores all of them to identity and opacity 255). It also owns one
+short-lived actor per open and per close: the *drop*, an `St.Widget` with class `ubuntu-glass-popup-drop`
+(styled in `lib/panel/menuCss.js` with the menu glass tokens), added to `uiGroup` just below the menu by
+`PopupsAdapter.addOverlayBelow()` and positioned with `dropAnchorOf()`. A drop is destroyed when its last
+phase ends, when its ease is interrupted, when the glass is released (GNOME hid the menu, a new open, or
+an error) and on module disable. Phases follow each other through ease `delay` and `onStopped`; there are
+no timers. Open time comes from `popupOpenMs` (150–500 ms); the close follows `durationPopup` and stays
+within GNOME's 150 ms.
+
+## 8. Phase 1 implementation and verification boundary
+
+`prefs.js` and `lib/prefs/` run only in the GTK4/libadwaita preferences process.
+General and Appearance pages guard programmatic updates; sliders debounce for
+150 ms, cancel stale pending writes on settings changes, and remove sources on
+close. Module switches use GSettings bindings. Closing prefs disconnects page
+settings handlers and cancels pending file dialogs.
+
+`lib/theme/presetIO.js` validates/migrates JSON files, keeps built-ins protected,
+and assigns collision-free user IDs. Presets contain look tokens and overrides;
+profile costs are resolved separately. Import/save activate the new ID and clear
+old slider overrides. Malformed files are rejected before settings writes.
+
+Panel geometry and hitbox design are recorded in
+[ADR-005](decisions/ADR-005-floating-panel-background.md). Test-only Eval support
+lives under src/tests, is enabled only by nested.sh --test, and is not packed in
+the production zip. T-016's final gate authorized live installation and A/B, now completed; visual/manual acceptance remains pending. Tasks remain in review, without implementer sign-off.

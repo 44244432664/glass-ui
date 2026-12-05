@@ -155,3 +155,12 @@ single approval of the whole project (user instruction 2026-12-03; see `tasks/RE
 - 2026-12-03: approval policy changed by the user: no prompts during implementation, at most one
   (T-016 FINAL GATE) after the UI is built and self-verified. `AGENT/rules/` left unedited; the user's
   instruction takes precedence (`AGENTS.md` §2) and is recorded in `tasks/README.md`.
+- 2026-12-04: user decision after the live checklist: dock and top bar more transparent. Default
+  `surfaceAlpha` 0.75 → **0.65**, the lowest value that still passes the AA text-contrast guard
+  over a white backdrop (an alternative of 0.60 for the dock only was offered and not chosen).
+- 2026-12-04 (later): user asked for 40–45% ("almost glass-like") and chose "both 42% + darker
+  text area". Glass `surfaceAlpha` 0.42 (min 0.35) for dock and top bar. The AA contrast guard no
+  longer raises the glass: top-bar buttons get a resting pill of the surface colour
+  (`panelPillAlpha`, derived in `resolve.js`) raised until text on glass + pill meets 4.5:1 over
+  white and black backdrops (default pill 0.39). Rule 04 §4 still holds for all text; the dock
+  carries no text.

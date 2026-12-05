@@ -2,7 +2,7 @@
 id: T-009
 title: ThemeManager (tokens → generated stylesheet, event-driven)
 plan: P-01
-status: approved
+status: review
 depends_on: [T-008, T-017]
 ---
 
@@ -272,18 +272,44 @@ and deletes its file.
 - `docs/architecture.md` (only if something differs)
 
 ## Acceptance
-- [ ] `bash src/scripts/check.sh` passes
-- [ ] Nested: exactly one `theme-*.css` while enabled; it changes when profile/overrides/reduced-motion change; the cache dir is empty after disable
-- [ ] Invalid `token-overrides` JSON logs one warning and does not break anything
-- [ ] Idle: no log lines and no file changes in 60 s without interaction
-- [ ] No `JS ERROR` / `CRITICAL` from ubuntu-glass in the nested log
-- [ ] 2× enable/disable cycles clean
+- [x] `bash src/scripts/check.sh` passes
+- [x] Nested: exactly one `theme-*.css` while enabled; it changes when profile/overrides/reduced-motion change; the cache dir is empty after disable
+- [x] Invalid `token-overrides` JSON logs one warning and does not break anything
+- [x] Idle: no log lines and no file changes in 60 s without interaction
+- [x] No `JS ERROR` / `CRITICAL` from ubuntu-glass in the nested log
+- [x] 2× enable/disable cycles clean
 
 ## Rollback
 `git revert` the commit. Nested only; live system untouched.
 
 ## Log
 <!-- implementer appends: date, what was done, decisions, problems -->
+- 2026-12-03: `themeManager.js` copied as specified; wired into `extension.js` together with
+  T-010's Compat (one nested run covered both). No difference from `docs/architecture.md` §4.
 
 ## Report
-<!-- filled from AGENT/templates/report.md when moving to review -->
+### Report: T-009
+
+**Summary:** ThemeManager resolves tokens, concatenates module fragments, writes
+`$XDG_CACHE_HOME/ubuntu-glass/theme-<hash>.css`, loads it and unloads the previous one. Regenerates
+only on our theme keys, `enable-animations`, or fragment changes (one coalesced idle).
+
+**Files changed:** `lib/style/themeManager.js` (new), `extension.js`.
+
+**Verified (nested, log `.nested/shell-20261203-233201.log`):**
+- One `theme-4409926e9f78c1ab.css` at start; header + tokens JSON.
+- `quality-profile eco` → a single new file, `"shadowAlpha":0.2`.
+- `enable-animations false` (isolated dconf) → `"durationHover":0`; back to true → 100 (eco: motionLength 0).
+- `token-overrides 'not json'` → exactly one `[ubuntu-glass:theme] token-overrides: invalid JSON` warning; shell fine.
+- Reset to balanced → back to the first hash (deterministic).
+- 2× disable/enable: cache dir empty after each disable, one file after each enable.
+- Idle 60 s: our log lines 8 → 8; cache listing identical (mtime 23:32:54).
+- No `JS ERROR` / `TypeError` / `CRITICAL` from ubuntu-glass.
+
+**Not verified:** nothing visual yet (no fragments).
+
+**Performance:** no timers; one idle source only after an event.
+
+**Rollback:** delete `themeManager.js`, revert `extension.js`. Nested only.
+
+**Open issues:** none.

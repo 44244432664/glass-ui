@@ -1,0 +1,12 @@
+# One Python environment for the whole tweaks folder: tweaks/.venv
+# Create or repair:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# The app itself runs on the system Python (GTK 4 / libadwaita bindings); this venv
+# serves the two projects.
+
+# cursor: Windows cursor -> Xcursor converter (same pins as cursor/scripts/requirements.txt)
+win2xcur==0.2.1
+Wand==0.6.13
+numpy==1.26.4
+
+# custom_ui: dev tooling used by src/scripts/check.sh
+shellcheck-py==0.11.0.1

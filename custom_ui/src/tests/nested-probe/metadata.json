@@ -1,0 +1,6 @@
+{
+  "uuid": "glass-probe@Luma",
+  "name": "Glass nested test probe",
+  "description": "Development-only Eval access in the isolated nested test shell.",
+  "shell-version": ["46"]
+}

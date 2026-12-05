@@ -2,7 +2,7 @@
 id: T-015
 title: Presets: save, delete, import and export as JSON files
 plan: P-01
-status: approved
+status: review
 depends_on: [T-014]
 ---
 
@@ -70,23 +70,45 @@ Files carry `tokenSchema`, so a preset exported today still imports after a toke
    Agent checks: nested log has no errors; `nested-ctl.sh get user-presets` is valid JSON after each step.
 
 ## Files allowed to change
+- `src/extension/lib/theme/presets.js` (own-property checks so user IDs such as constructor work)
 - `src/extension/lib/theme/presetIO.js` (new)
 - `src/extension/lib/prefs/presetsPage.js` (new)
 - `src/extension/prefs.js`
 - `src/tests/presetIO.test.js` (new), `src/tests/run.js`
 
 ## Acceptance
-- [ ] `bash src/scripts/check.sh` passes; presetIO tests pass
+- [x] `bash src/scripts/check.sh` passes; presetIO tests pass
 - [ ] All step-6 user checks pass
-- [ ] Cancelling a file dialog does nothing and logs nothing
-- [ ] Built-in presets cannot be deleted; `user-presets` is always valid JSON
+- [x] Cancelling a file dialog does nothing and logs nothing
+- [x] Built-in presets cannot be deleted; `user-presets` is always valid JSON
 
 ## Rollback
 `git revert` the commit. User presets remain in settings; they are harmless without this UI
 (`nested-ctl.sh set user-presets "'{}'"` clears them in nested).
 
 ## Log
+- 2026-12-03: Implement listed preset helpers, page and focused tests. Extend scope to own-property checks in presets.js: prototype names must not masquerade as built-in IDs. Risks: malformed files, stale slider overrides on import, callbacks after close. Validate before writes, clear overrides when activating imported look, cancel file operations on close. No live changes; rollback: close prefs, disable extension; user presets remain in our own schema.
 <!-- implementer appends: date, what was done, decisions, problems -->
 
 ## Report
 <!-- filled from AGENT/templates/report.md when moving to review -->
+
+### Report: T-015
+
+**Summary:** Named user presets, protected built-ins, save/delete confirmation and JSON import/export with migration and validation. Import clears old slider overrides so the imported look can take effect.
+
+**Files changed:** Listed preset helpers/page/tests/entrypoint, plus own-property checks in presets.js as logged.
+
+**Verified:** check.sh 6/6 PASS, 86 unit tests. GTK harness passed save/activate/reset overrides, delete confirmation/cancel/fallback, opening and canceling both file dialogs, external settings sync, slider debounce and cleanup. Pure tests verify serialization, malformed data, clamps and ID collisions.
+
+**Checked statically only:** File dialog finish/read/write callbacks and cancellation/close guard. No writes to foreign settings.
+
+**Not verified (needs the user):** Accepting real file chooser selections for export/import. Synthetic acceptance hit a GTK assertion; a minimal GTK-only reproduction with the extension disabled also triggers `gtk_widget_is_ancestor` (2026-12-04). Cancellation works. Visual confirmation and actual file chooser acceptance remain in the single T-016 handoff.
+
+**Manual checklist for the user:** See T-016 (save/export/delete/import, invalid file, cancellation).
+
+**Performance:** No polling; file IO only on explicit actions. No benchmark claim.
+
+**Rollback:** Close prefs, disable the extension. User presets stay in our schema. UI cleanup/cancel verified in GTK harness.
+
+**Open issues / limits found:** Native file chooser acceptance is not established by the synthetic harness. No claim of end-to-end dialog acceptance.

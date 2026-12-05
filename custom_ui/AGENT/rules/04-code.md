@@ -73,6 +73,10 @@ and no actors, signals, or timers leak (`AGENT/rules/06-testing.md`).
   They never block or delay input.
 - Use durations and easing from the tokens. Stay within the proposal's ranges
   (hover 100–150 ms, popup 150–220 ms, window 160–240 ms, workspace 180–280 ms).
+  Exception approved by the user (2026-12-06, plan P-08 amendment A1): the **open** of a
+  top-bar popup may run 150–500 ms (default 380 ms, token `popupOpenMs`) so the "water drop"
+  motion can read. A popup **close** stays ≤ 150 ms, and the menu takes input as soon as
+  GNOME's own 150 ms BoxPointer animation ends.
 
 ## 6. General
 

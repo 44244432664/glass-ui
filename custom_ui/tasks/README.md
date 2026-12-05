@@ -27,6 +27,24 @@ Do tasks in this order. Never start a task whose `depends_on` tasks are not `don
 | 16 | T-015 presets save/import/export | P-01 | T-014 | Same |
 | 17 | T-016 Phase 1 verification | P-01 | T-011, T-013, T-015 | **Live install + enable** |
 
+### P-08 Liquid popups (approved 2026-12-05 with defaults: popups stay 150–220 ms, morph on High only)
+
+| Order | Task | Plan | Depends on | Touches the live desktop? |
+|---|---|---|---|---|
+| 18 | T-018 spike: hook, curve, geometry probes → ADR-007 | P-08 | — | Nested shell; read-only list of live extensions |
+| 19 | T-019 popup motion tokens + `popupMotion()` | P-08 | T-018 | No |
+| 20 | T-020 wiring: schema key, compat adapter, empty module | P-08 | T-018 | Nested shell |
+| 21 | T-021 `lib/popups/ease.js` | P-08 | T-018, T-020 | Nested shell |
+| 22 | T-022 liquid open/close | P-08 | T-019, T-020, T-021 | Nested shell |
+| 23 | T-023 menu-switch morph (High) | P-08 | T-022 | Nested shell |
+| 24 | T-024 verification + docs | P-08 | T-022, T-023 | **FINAL GATE: live install + enable only on the user's yes** |
+| 25 | T-025 Glass Tweaks: popup motion options | P-08 | T-019, T-022 | Opens the Glass Tweaks app (it reads the extension; changes only our schema) |
+| 26 | T-026 water-drop popup open (P-08 A1) | P-08 | T-022, T-023, T-024 | Nested only; live install needs the user's yes |
+
+T-019 and T-020 may be done in either order. If ADR-007 (from T-018) says the glass geometry
+is not reliable at open time ("Geometry C") or the switch order is reversed, T-023 is dropped
+and T-024 skips its morph checks.
+
 ## Approval policy (user instruction, 2026-12-03; overrides `AGENT/rules/02-safety.md` §2 per `AGENTS.md` §2)
 
 **No approvals during implementation. At most one approval, after the new UI is built and

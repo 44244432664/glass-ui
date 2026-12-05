@@ -1,0 +1,13 @@
+.venv/
+dist/
+__pycache__/
+*.pyc
+node_modules/
+cursors/windows/*
+cursors/local/*
+!cursors/README.md
+migration-backup/
+custom_ui/.nested/
+custom_ui/.audit/
+custom_ui/build/
+.claude/settings.local.json

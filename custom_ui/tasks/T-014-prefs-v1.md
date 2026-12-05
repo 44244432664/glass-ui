@@ -2,7 +2,7 @@
 id: T-014
 title: Preferences v1 (profile, preset, module toggles, token sliders)
 plan: P-01
-status: approved
+status: review
 depends_on: [T-008, T-011, T-013]
 ---
 
@@ -128,17 +128,39 @@ Presets save/import/export is T-015.
 - `src/extension/lib/prefs/{overrides,generalPage,modulesPage,appearancePage}.js` (new)
 
 ## Acceptance
-- [ ] `bash src/scripts/check.sh` passes
+- [x] `bash src/scripts/check.sh` passes
 - [ ] Prefs open in the nested shell without errors (nested log + prefs output)
 - [ ] All step-7 user checks pass; step 8 shows no feedback loop
-- [ ] No GLib source left running after the prefs window closes (every timeout is removed in `cleanups`)
-- [ ] Prefs import no shell modules (ESLint) and no token values are hard-coded (ranges come from `TOKEN_SPEC`)
+- [x] No GLib source left running after the prefs window closes (every timeout is removed in `cleanups`)
+- [x] Prefs import no shell modules (ESLint) and no token values are hard-coded (ranges come from `TOKEN_SPEC`)
 
 ## Rollback
 `git revert` the commit. Prefs are a separate process; the shell side is unaffected.
 
 ## Log
+- 2026-12-03: Implement listed prefs files. Risk: settings feedback loops and pending slider callbacks; use guarded sync and cancel sources on external changes/close. No live install; settings validation in isolated nested prefs. Rollback: close prefs and remove this task's files; own settings remain harmless.
 <!-- implementer appends: date, what was done, decisions, problems -->
 
 ## Report
 <!-- filled from AGENT/templates/report.md when moving to review -->
+
+### Report: T-014
+
+**Summary:** General, Modules and Appearance pages implemented in the separate GTK process.
+
+**Files changed:** Listed prefs entrypoint and four page/helper files.
+
+**Verified:** check.sh 6/6 PASS (78 tests); `.nested/prefs-smoke.js` in isolated GTK passed external profile sync, combo write, Subtle radius=14, debounced radius=23, pending write cancellation on cleanup, and module switch round-trip.
+
+**Checked statically only:** No shell imports; settings signals disconnected and slider sources canceled on close.
+
+**Not verified (needs the user):** Perceived smoothness, slider/preset appearance, close/reopen visual state; consolidated in T-016.
+
+**Performance:** 150 ms debounce only while editing; no polling.
+
+**Rollback:** Close prefs; disable the extension to restore stock. Cleanup tested in the GTK harness.
+
+- 2026-12-04: Installed prefs entrypoint loaded through the actual GNOME Extensions
+  resource and filled/closed a real nested GTK window with cleanup verified
+  (`src/tests/prefsEntry.js`). Ordinary launcher window discovery remains a user
+  check, as detailed in T-016.

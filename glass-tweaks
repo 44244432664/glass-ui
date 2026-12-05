@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Start Glass Tweaks. Uses the system Python (it ships GTK 4 / libadwaita bindings).
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+export PYTHONPATH="$here/app${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONDONTWRITEBYTECODE=1
+exec /usr/bin/python3 -m glass_tweaks "$@"

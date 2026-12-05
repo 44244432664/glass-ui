@@ -2,7 +2,7 @@
 id: T-008
 title: Pure theme core (tokens, profiles, presets, resolve, colour, CSS helpers)
 plan: P-01
-status: approved
+status: review
 depends_on: [T-007]
 ---
 
@@ -326,16 +326,39 @@ the tests are yours to write.
 - `src/tests/{tokens,color,resolve,css,presets}.test.js` (new)
 
 ## Acceptance
-- [ ] `gjs -m src/tests/run.js`: all suites pass, ≥ 30 tests total
-- [ ] `bash src/scripts/check.sh` passes
-- [ ] No token value (colour, px, alpha, ms) appears in any file outside `lib/theme/` (`grep -rnE "#[0-9a-fA-F]{6}|[0-9]+px" src/extension --include=*.js` and check every hit)
-- [ ] Lifecycle test: not applicable (pure code, nothing enabled)
+- [x] `gjs -m src/tests/run.js`: all suites pass, ≥ 30 tests total
+- [x] `bash src/scripts/check.sh` passes
+- [x] No token value (colour, px, alpha, ms) appears in any file outside `lib/theme/` (`grep -rnE "#[0-9a-fA-F]{6}|[0-9]+px" src/extension --include=*.js` and check every hit)
+- [x] Lifecycle test: not applicable (pure code, nothing enabled)
 
 ## Rollback
 `git revert` the commit. Nothing runs in the shell yet.
 
 ## Log
 <!-- implementer appends: date, what was done, decisions, problems -->
+- 2026-12-03: given code copied as specified; `color.js` written (hex parse, rgba, composite,
+  WCAG luminance/contrast). Five test suites, 48 new tests. check.sh 6/6 PASS, 63 tests total.
 
 ## Report
-<!-- filled from AGENT/templates/report.md when moving to review -->
+### Report: T-008
+
+**Summary:** Pure theme core: tokens (+ duration ranges), colour maths, profiles, presets,
+migrations, `resolveTokens()` (layering, validation, clamping, AA contrast guard, durations,
+reduced motion) and CSS text helpers. Runs in plain gjs.
+
+**Files changed:** `lib/theme/{tokens,color,profiles,presets,migrate,resolve}.js`, `lib/style/css.js`,
+`src/tests/run.js`, `src/tests/{tokens,color,resolve,css,presets}.test.js`.
+
+**Verified:** `check.sh` 6/6 PASS; `63 passed, 0 failed`. Default palette passes AA over white and
+black backdrops at alpha 0.75 (test "defaults: no warnings").
+
+**Checked statically only:** ESLint purity rule (no St/Gtk imports in theme/ and style/css.js).
+Token-value grep outside `lib/theme/`: one hit, the example in the `rule()` doc comment.
+
+**Not verified:** nothing visual in this task.
+
+**Performance:** pure functions, run only on settings events.
+
+**Rollback:** delete the new files and the suite lines in `run.js`. Tested: n/a.
+
+**Open issues:** none.

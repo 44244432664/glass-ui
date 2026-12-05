@@ -2,7 +2,7 @@
 id: T-017
 title: Build, install and isolated nested-shell scripts
 plan: P-01
-status: approved
+status: review
 depends_on: [T-007]
 ---
 
@@ -157,17 +157,56 @@ Facts checked on this machine (2026-12-03):
 - `.nested/`, `build/` (git-ignored)
 
 ## Acceptance
-- [ ] `bash src/scripts/check.sh` passes
-- [ ] `build.sh` produces a zip containing `lib/core/*.js` and `schemas/*.gschema.xml` (`unzip -l`)
-- [ ] Nested run: extension state ACTIVE; 2× enable/disable cycles logged; no errors from our code in the log
-- [ ] Isolation verified: live `enabled-extensions` unchanged; nothing installed in `~/.local/share/gnome-shell/extensions/`
-- [ ] `install.sh` without `--confirm` changes nothing and exits 1
+- [x] `bash src/scripts/check.sh` passes
+- [x] `build.sh` produces a zip containing `lib/core/*.js` and `schemas/*.gschema.xml` (`unzip -l`)
+- [x] Nested run: extension state ACTIVE; 2× enable/disable cycles logged; no errors from our code in the log
+- [x] Isolation verified: live `enabled-extensions` unchanged; nothing installed in `~/.local/share/gnome-shell/extensions/`
+- [x] `install.sh` without `--confirm` changes nothing and exits 1
 
 ## Rollback
 Delete the four scripts and `.nested/` and `build/`. Live system untouched (verified in step 9).
 
 ## Log
 <!-- implementer appends: date, what was done, decisions, problems -->
+- 2026-12-03: scripts written as specified. `nested.sh` needed one `# shellcheck disable=SC2016`
+  (the inner `bash -c` script is single-quoted on purpose). `install.sh` takes `--live --confirm`,
+  prints its target and exits 1 otherwise.
+- 2026-12-03: first nested run. Started with `setsid bash src/scripts/nested.sh`; stopped with
+  SIGTERM to the `gnome-shell --nested` pid only. Live state saved to `.nested/live-before.txt`.
 
 ## Report
-<!-- filled from AGENT/templates/report.md when moving to review -->
+### Report: T-017
+
+**Summary:** `build.sh`, `nested.sh` (isolated nested shell), `nested-ctl.sh`, `install.sh`
+(dry by default); nested-shell section in `docs/test-plan.md`; first nested lifecycle run.
+
+**Files changed:** `src/scripts/{build,nested,nested-ctl,install}.sh`, `docs/test-plan.md`.
+
+**Verified:**
+- `check.sh`: 6/6 PASS (shellcheck covers the new scripts).
+- `unzip -l build/ubuntu-glass@Luma.shell-extension.zip`: metadata, stylesheet, `schemas/*.gschema.xml`, `lib/core/*.js` (6 files), `extension.js`.
+- `install.sh` (no args) → "Nothing changed", exit 1; `~/.local/share/gnome-shell/extensions/` still absent.
+- Nested: `gnome-extensions info` → `State: ACTIVE`. Log `.nested/shell-20261203-232811.log`:
+  `[ubuntu-glass:modules] enabled; running: none` ×3 (start + 2 re-enables), `disabled` ×2.
+  `module-dock` false/true toggled without output (no factories yet). `grep -E 'JS ERROR|TypeError|CRITICAL'` → nothing.
+- Isolation: live `enabled-extensions` after the run == saved value
+  (`['ubuntu-dock@ubuntu.com', 'tiling-assistant@ubuntu.com', 'ding@rastersoft.com']`);
+  `~/.local/share/gnome-shell/extensions/` still does not exist.
+
+**Not verified (needs the user):** nothing visible yet.
+
+**Performance:** dev scripts only.
+
+**Rollback:** delete the four scripts, `.nested/` and `build/`. Tested: n/a (live untouched, verified).
+
+**Open issues:** in the nested shell DING restarts every ~3 s (`Launching DING process`). Not our
+code; noted in `docs/test-plan.md`.
+
+### Follow-up verification, 2026-12-04
+- Added optional `nested.sh --test`: copies/activates an isolated Eval probe from
+  src/tests, never included in the production extension archive. Probe rejects
+  non-.nested config/data paths. Normal nested.sh leaves it disabled.
+- Fixed retained isolated `disabled-extensions`: a lifecycle disable persisted
+  across starts, so setting enabled-extensions alone left our extension INITIALIZED.
+  Startup now resets the isolated disabled list before seeding enabled extensions.
+  No live setting is changed.

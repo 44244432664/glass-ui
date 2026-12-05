@@ -55,6 +55,7 @@ export default [
         files: [
             'src/extension/lib/theme/**/*.js',
             'src/extension/lib/style/css.js',
+            'src/extension/lib/*/css.js',
             'src/extension/lib/core/listeners.js',
             'src/extension/lib/core/logger.js',
             'src/extension/lib/core/moduleInfo.js',

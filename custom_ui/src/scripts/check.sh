@@ -7,6 +7,8 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$root"
 
 uuid='ubuntu-glass@Luma'
+python='../.venv/bin/python3'  # shared tweaks/.venv
+[[ -x "$python" ]] || python='python3'
 schema_file='schemas/org.gnome.shell.extensions.ubuntu-glass.gschema.xml'
 failed=0
 tmp="$(mktemp -d)"
@@ -24,16 +26,16 @@ else
 fi
 
 # 2. shellcheck
-if [[ -x .venv/bin/shellcheck ]]; then
+if [[ -x ../.venv/bin/shellcheck ]]; then
     mapfile -t scripts < <(find src/scripts -name '*.sh' | sort)
-    if .venv/bin/shellcheck "${scripts[@]}"; then pass shellcheck; else fail shellcheck; fi
+    if ../.venv/bin/shellcheck "${scripts[@]}"; then pass shellcheck; else fail shellcheck; fi
 else
-    skip shellcheck 'pip install shellcheck-py into .venv'
+    skip shellcheck 'pip install -r ../requirements.txt into ../.venv'
 fi
 
 # 3. metadata.json is valid JSON with our UUID
 if [[ -f src/extension/metadata.json ]]; then
-    if .venv/bin/python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["uuid"]==sys.argv[2], d["uuid"]' \
+    if "$python" -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["uuid"]==sys.argv[2], d["uuid"]' \
         src/extension/metadata.json "$uuid"; then pass metadata; else fail metadata; fi
 else
     skip metadata 'no metadata.json yet'

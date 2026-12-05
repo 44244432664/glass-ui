@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.ubuntu-glass.QualityProfile">
+    <value nick="eco" value="0"/>
+    <value nick="balanced" value="1"/>
+    <value nick="high" value="2"/>
+  </enum>
+  <schema id="org.gnome.shell.extensions.ubuntu-glass" path="/org/gnome/shell/extensions/ubuntu-glass/">
+    <key name="settings-version" type="u">
+      <default>1</default>
+      <summary>Settings layout version</summary>
+      <description>Used to migrate settings when keys change. Do not edit.</description>
+    </key>
+    <key name="quality-profile" enum="org.gnome.shell.extensions.ubuntu-glass.QualityProfile">
+      <default>'balanced'</default>
+      <summary>Quality profile</summary>
+      <description>Eco, Balanced or High. Controls the cost of effects.</description>
+    </key>
+    <key name="module-dock" type="b">
+      <default>true</default>
+      <summary>Style the dock</summary>
+      <description>Glass capsule look for Ubuntu Dock.</description>
+    </key>
+    <key name="module-panel" type="b">
+      <default>true</default>
+      <summary>Style the top bar</summary>
+      <description>Floating glass top bar.</description>
+    </key>
+    <key name="module-switcher" type="b">
+      <default>true</default>
+      <summary>Style the window switcher</summary>
+      <description>Glass look for the Alt+Tab and Super+Tab popup.</description>
+    </key>
+    <key name="module-terminal" type="b">
+      <default>true</default>
+      <summary>Style GNOME Terminal</summary>
+      <description>Dark glass for GNOME Terminal: changes the default profile's background transparency and adds a GTK style for its window frame. Both are undone when this is off.</description>
+    </key>
+    <key name="module-popups" type="b">
+      <default>true</default>
+      <summary>Liquid popups</summary>
+      <description>Top-bar menus grow out of the bar with a soft elastic motion. Off: GNOME's own fade.</description>
+    </key>
+    <key name="terminal-saved-profile" type="s">
+      <default>''</default>
+      <summary>Saved Terminal transparency (JSON)</summary>
+      <description>The default Terminal profile's transparency settings before the Terminal module changed them; written back when the module is turned off. Do not edit.</description>
+    </key>
+    <key name="active-preset" type="s">
+      <default>'glass-dark'</default>
+      <summary>Active preset</summary>
+      <description>Id of a built-in or user preset.</description>
+    </key>
+    <key name="user-presets" type="s">
+      <default>'{}'</default>
+      <summary>User presets (JSON)</summary>
+      <description>Object of id to {name, tokenSchema, tokens}. Edited through Preferences.</description>
+    </key>
+    <key name="token-overrides" type="s">
+      <default>'{}'</default>
+      <summary>Token overrides (JSON)</summary>
+      <description>{tokenSchema, tokens} applied on top of the preset and profile. Edited through Preferences.</description>
+    </key>
+  </schema>
+</schemalist>

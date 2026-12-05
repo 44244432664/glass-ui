@@ -2,7 +2,7 @@
 id: T-011
 title: Dock module (glass capsule on Ubuntu Dock, CSS only)
 plan: P-01
-status: approved
+status: review
 depends_on: [T-009, T-010, T-017]
 ---
 
@@ -144,10 +144,10 @@ behaviour stays exactly as it is.
 - `docs/compatibility.md`
 
 ## Acceptance
-- [ ] `bash src/scripts/check.sh` passes; `dockCss` tests pass
-- [ ] Nested: fragment present when on, absent when `module-dock` is false; preset switch changes it
+- [x] `bash src/scripts/check.sh` passes; `dockCss` tests pass
+- [x] Nested: fragment present when on, absent when `module-dock` is false; preset switch changes it
 - [ ] No errors from ubuntu-glass in the nested log; 2× extension enable/disable cycles clean
-- [ ] No dock gsettings changed (`nested-ctl.sh gsettings list-recursively org.gnome.shell.extensions.dash-to-dock` unchanged before/after)
+- [x] No dock gsettings changed (`nested-ctl.sh gsettings list-recursively org.gnome.shell.extensions.dash-to-dock` unchanged before/after)
 - [ ] User ticked the step-8 list (anything not ticked → listed as open in the Report)
 
 ## Rollback
@@ -155,6 +155,33 @@ behaviour stays exactly as it is.
 
 ## Log
 <!-- implementer appends: date, what was done, decisions, problems -->
+- 2026-12-03: code + unit tests written, check.sh 6/6 PASS (76 tests). Nested run (log
+  `.nested/shell-20261203-233607.log`-ish, latest) with a dev-only probe extension (scratchpad, nested only,
+  enables unsafe_mode for Eval/screenshots). PASSED: pick at y=0 hits clock/Activities/quick-settings buttons,
+  never the capsule; capsule non-reactive, below panelBox, bound 8,4 1584x32; work area y=40; fullscreen hides
+  panelBox+capsule and restores; Overview aligned; panelGap 0 live tweak; module-panel off → 0 capsules, #panel
+  #131313 height 32; 2x extension cycles clean (0/1 capsule, cache 0/1 file); dash-to-dock settings unchanged.
+  OPEN (usage limit hit, not yet investigated): (1) at shell startup only `panel` ran, dock module started only
+  after re-enable — Ubuntu Dock likely not ACTIVE yet when Compat enabled and no flip seen; (2) one
+  `Clutter-CRITICAL clutter_actor_add_child: child->priv->parent == NULL` at 23:37:56 — source unknown, check
+  whether ours; (3) virtual-pointer click at y=0 did not open the date menu (pick test passed; may be the
+  synthetic event); (4) module-dock off/on check inconclusive; maximize probe inconclusive. ADR-005 not written.
 
 ## Report
 <!-- filled from AGENT/templates/report.md when moving to review -->
+
+### Report: T-011
+
+**Summary:** Completed nested verification of the existing implementation. T-012's technique is recorded in ADR-005; panel button styling is T-013.
+
+**Verified:** Three lifecycle cycles: dock fragment removed/reapplied by its toggle; Subtle radius=14, Glass Dark radius=20; panel capsule count 1/0; panel height 40/32; cache empty after disable; all dock settings unchanged. All three top-edge reactive picks passed. Maximized frame/work-area y=40; fullscreen hides/restores panel and capsule; Overview geometry aligned.
+
+**Checked statically only:** No foreign settings writes or dock actor mutations. Startup logs list only panel initially because Ubuntu Dock activates later; the dock becomes styled automatically (radius=20 before any re-enable). No startup-hook fix was needed.
+
+**Not verified (needs the user):** Actual dock interactions, visual appearance, startup slide-in, multiple monitors/scaling and Xorg; see T-016 handoff.
+
+**Performance:** No A/B performance claim; live benchmark awaits final gate.
+
+**Rollback:** Disable module/extension; cleanup verified in nested cycles.
+
+**Open issues / limits found:** The previous isolated Clutter add-child warning was not reproduced in the clean lifecycle runs. Synthetic file-chooser acceptance/forced teardown later triggered GTK/Shell errors also reproduced with our extension disabled; details in docs/compatibility.md. These are not omitted from the evidence.
