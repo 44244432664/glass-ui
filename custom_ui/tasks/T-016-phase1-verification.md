@@ -142,7 +142,7 @@ PASS prefs close cleanup
   confirmation/cancel/fallback, both file dialogs open/cancel. Direct installed
   prefs entrypoint tested with the actual GNOME Extensions resource.
 - `git diff --check`: PASS. `build/ubuntu-glass@Luma.shell-extension.zip` built.
-- Backup created: `/home/luma/gnome-ui-backup-20261204-000620`.
+- Backup created: `~/gnome-ui-backup-20261204-000620`.
   Rollback dry-run returned 0, no installed copy/cache, no subtree differences;
   no restore command was executed. Sandbox dconf warnings on the first attempt
   were resolved by rerunning the read-only dry-run with permitted access.
@@ -176,7 +176,7 @@ unticked until the user performs them. No task or plan was self-signed done.
 
 **Rollback:** Before live approval, no live change to undo. After installation:
 `gnome-extensions disable ubuntu-glass@Luma`, then
-`bash src/scripts/rollback.sh /home/luma/gnome-ui-backup-20261204-000620`, then the
+`bash src/scripts/rollback.sh ~/gnome-ui-backup-20261204-000620`, then the
 user logs out/in. Nested disable/cleanup and live dry-run tested; real live
 uninstall untested. The script prints subtree restores for review, never applies
 a whole-tree restore.
@@ -207,19 +207,19 @@ T-016 stays review, and final visual/performance acceptance remains pending.
   This covers installation now and enable/benchmark after their return; do not
   ask for the same approval again. The agent does not log the user out.
 - Before live install: fresh backup
-  `/home/luma/gnome-ui-backup-20261204-003604`.
+  `~/gnome-ui-backup-20261204-003604`.
 - Command: `bash src/scripts/install.sh --live --confirm`. Target:
   `~/.local/share/gnome-shell/extensions/ubuntu-glass@Luma`. This copies the
   verified build but does not enable it. Risk: the next Shell session discovers
   new code; enable is deferred until the user reports the new session ready.
 - Rollback: `gnome-extensions disable ubuntu-glass@Luma`, then
-  `bash src/scripts/rollback.sh /home/luma/gnome-ui-backup-20261204-003604`, then
+  `bash src/scripts/rollback.sh ~/gnome-ui-backup-20261204-003604`, then
   user logout/login. No foreign setting restore unless its diff requires it.
 - Files changed in this follow-up: this task log and the installation status in
   docs/test-plan.md. No production source changes.
 
 - Installation result: exit 0, installed to
-  `/home/luma/.local/share/gnome-shell/extensions/ubuntu-glass@Luma`.
+  `~/.local/share/gnome-shell/extensions/ubuntu-glass@Luma`.
   Verified all 36 source files match the installed copy byte-for-byte and the
   compiled schema exists. Live enabled-extensions remains exactly
   `['ubuntu-dock@ubuntu.com', 'tiling-assistant@ubuntu.com', 'ding@rastersoft.com']`.
@@ -233,12 +233,12 @@ T-016 stays review, and final visual/performance acceptance remains pending.
   the installed extension in INITIALIZED state, enabled=false; live Shell PID
   311217. Existing authorization covers enable, journal checks and A/B toggles
   of this same installed build. No new approval is needed.
-- Fresh pre-enable backup: `/home/luma/gnome-ui-backup-20261204-004006`.
+- Fresh pre-enable backup: `~/gnome-ui-backup-20261204-004006`.
 - Next command: `gnome-extensions enable ubuntu-glass@Luma`. Risks: Shell error,
   unexpected geometry or input regression. On an error/warning from our code,
   immediately disable this UUID and stop. No other extension/settings change.
 - Rollback: `gnome-extensions disable ubuntu-glass@Luma`, then if uninstall is
-  needed `bash src/scripts/rollback.sh /home/luma/gnome-ui-backup-20261204-004006`,
+  needed `bash src/scripts/rollback.sh ~/gnome-ui-backup-20261204-004006`,
   followed by user logout/login. Live uninstall remains untested.
 - After enable smoke/log checks, measure fresh A (our extension disabled), then
   B (same build enabled), idle 300 s and open/close 75 s each, keeping other
@@ -325,7 +325,7 @@ single checklist in docs/test-plan.md. P-01 remains approved; tasks stay review
 until independent/user sign-off. The agent has not self-approved visual results.
 
 **Rollback:** `gnome-extensions disable ubuntu-glass@Luma`. Full uninstall:
-`bash src/scripts/rollback.sh /home/luma/gnome-ui-backup-20261204-004006`, then
+`bash src/scripts/rollback.sh ~/gnome-ui-backup-20261204-004006`, then
 user logout/login. To restore the original master gate as well, after disabling
 our UUID run `gsettings set org.gnome.shell disable-user-extensions true`.
 No rollback was necessary during the live check.
@@ -366,14 +366,14 @@ No rollback was necessary during the live check.
   dark-wallpaper screenshots readable, lifecycle + geometry PASS, 0 errors. Live copy unchanged
   (still 0.75) until reinstall + logout/login with the user's yes.
 - 2026-12-04 ~02:00: user said "Yes, install it" for the 42% build. Backup
-  `/home/luma/gnome-ui-backup-20261204-015957` (includes the previous installed 0.75 build under
+  `~/gnome-ui-backup-20261204-015957` (includes the previous installed 0.75 build under
   `extension/`). `bash src/scripts/install.sh --live --confirm` → exit 0. Installed copy equals
   `src/extension` (plus compiled schema); `surfaceAlpha` 0.42, `panelPillAlpha` 0. Extension stays
   enabled (enabled-extensions unchanged, `disable-user-extensions` false); own settings unchanged
   (`glass-dark`, no overrides). The running Shell keeps the old code until the user logs out/in.
   Rollback to the previous look: `gnome-extensions disable ubuntu-glass@Luma`, copy
   `<backup>/extension` back over `~/.local/share/gnome-shell/extensions/ubuntu-glass@Luma`, enable,
-  logout/login. Full uninstall: `bash src/scripts/rollback.sh /home/luma/gnome-ui-backup-20261204-015957`.
+  logout/login. Full uninstall: `bash src/scripts/rollback.sh ~/gnome-ui-backup-20261204-015957`.
 - 2026-12-04 02:01: user logged back in. New Shell PID 439370 (started 02:01:03). Ubuntu Glass
   ACTIVE; journal since login: one line `enabled; running: panel` (02:01:06), no warnings/errors
   from our code, no JS ERROR / Clutter or St criticals. Ubuntu Dock activated just after us; the
@@ -392,7 +392,7 @@ No rollback was necessary during the live check.
   check.sh 6/6, 97/97 unit tests. Nested before/after crop on white wallpaper: hard edge gone,
   clean rounded corner; 0 errors. Not yet installed live.
 - 2026-12-04 ~02:07: user said "Yes, install it" for the no-shadow dock build. Backup
-  `/home/luma/gnome-ui-backup-20261204-020735` (its `extension/` holds the previous 42% build with
+  `~/gnome-ui-backup-20261204-020735` (its `extension/` holds the previous 42% build with
   the dock shadow). `install.sh --live --confirm` exit 0; installed copy equals `src/extension`;
   extension still enabled. Takes effect after the user's logout/login.
 - 2026-12-04 02:09: user logged back in. Shell PID 453014. Ubuntu Glass ACTIVE; one lifecycle line,

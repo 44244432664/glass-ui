@@ -138,7 +138,7 @@ before conversion. The real VS acceptance test verifies:
 
 ## CLI usage
 
-From `/home/luma/Downloads/cursor`, convert the VS set:
+From `<repo>/cursor`, convert the VS set:
 
 ```bash
 .venv/bin/python scripts/cursor_theme.py convert \
@@ -174,7 +174,7 @@ Run all focused Task 11 tests, including the real VS conversion, with the
 project environment:
 
 ```bash
-cd /home/luma/Downloads/cursor
+cd <repo>/cursor
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover \
   -s scripts/tests -p 'test_pipeline.py' -v
 ```

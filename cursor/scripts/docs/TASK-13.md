@@ -130,7 +130,7 @@ explicit user action outside Task 13.
 Install a generated theme into the default user-local directory:
 
 ```bash
-cd /home/luma/Downloads/cursor
+cd <repo>/cursor
 .venv/bin/python scripts/cursor_theme.py install \
   "output/hatsune-miku-colorful-stage"
 ```
@@ -173,7 +173,7 @@ Expected exit codes:
 Run focused Task 13 tests:
 
 ```bash
-cd /home/luma/Downloads/cursor
+cd <repo>/cursor
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \
   -s scripts/tests -p 'test_install.py' -v
 ```

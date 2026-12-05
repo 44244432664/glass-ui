@@ -81,7 +81,7 @@ unrelated role.
 
 ## Running tests
 
-Run Task 07 tests from `/home/luma/Downloads/cursor`:
+Run Task 07 tests from `<repo>/cursor`:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \

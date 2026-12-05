@@ -59,7 +59,7 @@ python3 scripts/cursor_theme.py inspect example
 
 ## Running the tests
 
-From the project root, `/home/luma/Downloads/cursor`:
+From the project root, `<repo>/cursor`:
 
 ```bash
 python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v

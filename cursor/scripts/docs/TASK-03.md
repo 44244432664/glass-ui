@@ -44,26 +44,26 @@ Xcursor are native dependencies and remain the responsibility of the read-only
 From any working directory:
 
 ```bash
-bash /home/luma/Downloads/cursor/scripts/bootstrap.sh
+bash <repo>/cursor/scripts/bootstrap.sh
 ```
 
 The resulting interpreter is:
 
 ```text
-/home/luma/Downloads/cursor/.venv/bin/python
+<repo>/cursor/.venv/bin/python
 ```
 
 Verify the existing environment without modifying it:
 
 ```bash
-bash /home/luma/Downloads/cursor/scripts/bootstrap.sh --check
+bash <repo>/cursor/scripts/bootstrap.sh --check
 ```
 
 Run full Python and native diagnostics with the same interpreter:
 
 ```bash
-/home/luma/Downloads/cursor/.venv/bin/python \
-  /home/luma/Downloads/cursor/scripts/cursor_theme.py doctor
+<repo>/cursor/.venv/bin/python \
+  <repo>/cursor/scripts/cursor_theme.py doctor
 ```
 
 Do not use `sudo pip`, `pip --break-system-packages`, or the system interpreter
@@ -82,7 +82,7 @@ Paths are quoted throughout, including paths containing spaces.
 
 ## Running tests
 
-Run all tests from `/home/luma/Downloads/cursor`:
+Run all tests from `<repo>/cursor`:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \

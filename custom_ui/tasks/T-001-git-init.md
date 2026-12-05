@@ -17,7 +17,7 @@ and getting a "yes" right before running it.
 ## Before you start
 - Read `AGENTS.md` §6–7, `AGENT/rules/02-safety.md` §2, `AGENT/rules/03-workflow.md` §4,
   and `tasks/README.md`.
-- Confirm it is not a repo yet: `git -C /home/luma/Downloads/custom_ui rev-parse --is-inside-work-tree`
+- Confirm it is not a repo yet: `git -C <repo>/custom_ui rev-parse --is-inside-work-tree`
   must print an error. If it prints `true`, stop and tell the user.
 - Check a git identity exists: `git config --global user.name` and `git config --global user.email`.
   If either is empty, tell the user. Do not invent or set an identity.
@@ -25,7 +25,7 @@ and getting a "yes" right before running it.
 ## Steps
 1. Run (pre-approved 2026-12-03: private repo, no remote, no push):
    ```bash
-   cd /home/luma/Downloads/custom_ui
+   cd <repo>/custom_ui
    git init -b main
    ```
 2. (The two commands above are the whole `git init` step.)
