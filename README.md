@@ -165,7 +165,7 @@ redistributing.
 | `appimage` | `main` + `packaging/` to build an AppImage that bundles win2xcur, Wand and NumPy | **GPL-3.0-or-later** (`LICENSE`) |
 
 The built AppImage is committed on the `appimage` branch only, as
-`releases/Glass_Tweaks-0.1.0-x86_64.AppImage` (GPL-3.0-or-later; it carries its license texts
+`releases/Glass_Tweaks-0.1.0-x86_64.AppImage` (GPL-3.0-or-later; the unmodified win2xcur source is in `licenses/source/`; it carries its license texts
 inside, under `opt/glass-tweaks/licenses/`, and in `licenses/` here). `main` has no binary. To rebuild it, use
 `packaging/build-appimage.sh` on the `appimage` branch (needs `appimagetool` on `PATH`, `mksquashfs`, `rsync`, ImageMagick and a
 populated `.venv`). Cursor image sets (`cursors/windows`, `cursors/local`) are not in the repo:
