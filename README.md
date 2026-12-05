@@ -9,10 +9,21 @@ Built with GTK 4 + libadwaita on the system Python, so there's nothing to instal
 Ubuntu 24.04 ships everything it needs, apart from the three converter packages in
 `requirements.txt` (see **Maintenance → Repair cursor converter**).
 
-> **Branches and licenses.** `main` holds the source, licensed **MIT**
-> (see [`LICENSE`](LICENSE)). The `appimage` branch adds the AppImage packaging
-> (`packaging/build-appimage.sh`) and is licensed **GPL-3.0-or-later**, because that build
+> **This is the `appimage` branch: GPL-3.0-or-later** (see [`LICENSE`](LICENSE)).
+> `main` holds the same source under **MIT**. This branch adds the AppImage packaging
+> (`packaging/build-appimage.sh`) and is GPL because that build
 > bundles win2xcur, which is GPL. Details in [Licenses and third-party code](#licenses-and-third-party-code).
+
+## Build the AppImage
+
+```bash
+# needs appimagetool on PATH, mksquashfs, rsync, ImageMagick, and a populated .venv
+packaging/build-appimage.sh      # -> dist/Glass_Tweaks-<version>-x86_64.AppImage
+```
+
+The AppImage bundles the app, the Glass UI extension, the cursor converter and win2xcur,
+Wand and NumPy; GTK 4, libadwaita, PyGObject, gjs and ImageMagick come from Ubuntu.
+Converted cursors are stored in `~/.local/share/glass-tweaks/cursors/`.
 
 ## Start it
 
@@ -98,7 +109,7 @@ tweaks/
 │   └── scripts/              #   converter, tests, documentation
 ├── .venv/                    # the one Python environment for both projects
 ├── requirements.txt          #   its packages (converter + Glass UI dev tooling)
-├── packaging/                # AppImage build (appimage branch only)
+├── packaging/                # AppImage build (this branch)
 ├── LICENSE                   # MIT on main, GPL-3.0-or-later on appimage
 ├── cursors/                  # all cursor assets (not in the repository)
 │   ├── windows/              #   .ani/.cur sets and installer metadata (disposable)
