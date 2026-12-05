@@ -208,7 +208,7 @@ let failed = false;
         assert(lastToast() === 'Invalid JSON file.', 'invalid JSON shows an error toast');
         assert(snapshot() === before, 'invalid JSON changes no setting');
         await importFrom('not-a-preset.json');
-        assert(lastToast() === 'This is not an Ubuntu Glass preset.', 'non-preset JSON shows an error toast');
+        assert(lastToast() === 'This is not a Glass UI preset.', 'non-preset JSON shows an error toast');
         assert(snapshot() === before, 'non-preset JSON changes no setting');
         await importFrom('unknown-token.json');
         assert(/^Imported Odd Tokens \(3 settings adjusted or ignored\)$/.test(lastToast()),

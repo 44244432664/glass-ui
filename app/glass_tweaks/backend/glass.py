@@ -1,4 +1,4 @@
-"""Ubuntu Glass UI extension: settings, state and install commands."""
+"""Glass UI for Ubuntu extension: settings, state and install commands."""
 
 from __future__ import annotations
 

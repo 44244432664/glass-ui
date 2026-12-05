@@ -15,6 +15,10 @@ from glass_tweaks import paths, xcursor  # noqa: E402
 from glass_tweaks.backend import cursors  # noqa: E402
 
 
+HAVE_ASSETS = (paths.CURSOR_OUTPUT / "VS" / "index.theme").exists() and (paths.CURSOR_SOURCES / "VS").is_dir()
+needs_assets = unittest.skipUnless(HAVE_ASSETS, "cursor assets are not part of the repository")
+
+
 def make_xcursor(path: Path, sizes_frames: dict[int, int], delay: int = 50) -> None:
     images = []
     for size, frames in sizes_frames.items():
@@ -53,6 +57,7 @@ class XcursorTests(unittest.TestCase):
             with self.assertRaises(xcursor.XcursorError):
                 xcursor.read_frames(Path(tmp, "cut"))
 
+    @needs_assets
     def test_bundled_themes_are_readable(self):
         themes = cursors.converted_themes()
         self.assertTrue(themes, "expected bundled converted themes")
@@ -77,6 +82,7 @@ class CursorBackendTests(unittest.TestCase):
             finally:
                 os.environ["HOME"] = old
 
+    @needs_assets
     def test_commands_target_bundled_tool(self):
         label, argv = cursors.convert_step(paths.CURSOR_SOURCES / "VS", overwrite=True)
         self.assertEqual(argv[:2], [str(paths.CURSOR_PYTHON), str(paths.CURSOR_CLI)])
@@ -85,6 +91,7 @@ class CursorBackendTests(unittest.TestCase):
         self.assertEqual(resize[resize.index("--output") + 1], str(paths.CURSOR_OUTPUT))
         self.assertIn("nearest", resize)
 
+    @needs_assets
     def test_source_sets_count_files(self):
         sets = {s.name: s for s in cursors.source_sets()}
         self.assertIn("VS", sets)

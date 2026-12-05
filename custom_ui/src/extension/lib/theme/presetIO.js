@@ -31,7 +31,7 @@ export function parsePresetFile(text) {
         throw new Error('Invalid JSON file.');
     }
     if (!isObject(data) || data.format !== PRESET_FILE_FORMAT)
-        throw new Error('This is not an Ubuntu Glass preset.');
+        throw new Error('This is not a Glass UI preset.');
     if (typeof data.name !== 'string' || !data.name.trim())
         throw new Error('Preset name is required.');
     if (!isObject(data.tokens))

@@ -43,7 +43,7 @@ class GlassTweaksApp(Adw.Application):
             application_name="Glass Tweaks",
             application_icon="preferences-desktop-appearance",
             version=VERSION,
-            comments="One place for the Ubuntu Glass UI extension and your animated cursor themes.",
+            comments="One place for the Glass UI for Ubuntu extension and your animated cursor themes.",
         )
         about.present(self.window)
 

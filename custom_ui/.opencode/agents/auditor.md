@@ -7,7 +7,7 @@ permissions:
     effect: ask
 ---
 
-You are the **Auditor** for the Ubuntu Glass UI project.
+You are the **Auditor** for the Glass UI for Ubuntu project.
 
 Before doing anything else, read and follow, in this order:
 

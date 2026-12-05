@@ -29,7 +29,7 @@ It is *not* run in a shell yet. T-017 adds the scripts to run it nested.
    ```json
    {
      "uuid": "ubuntu-glass@Luma",
-     "name": "Ubuntu Glass UI",
+     "name": "Glass UI for Ubuntu",
      "description": "Caelestia-inspired glass look for stock Ubuntu GNOME. Changes appearance only.",
      "shell-version": ["46"],
      "settings-schema": "org.gnome.shell.extensions.ubuntu-glass",

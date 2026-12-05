@@ -1,4 +1,4 @@
-# AGENTS.md — Ubuntu Glass UI
+# AGENTS.md — Glass UI for Ubuntu
 
 Entry point for every coding agent (Codex, OpenCode, Claude Code, or a human acting
 as one). It says what the project is, which files bind you, and in what order to
@@ -7,7 +7,7 @@ read them. Tools load this file automatically (see §8). The full rules live in
 
 ## 1. Project in one paragraph
 
-**Ubuntu Glass UI**: a Caelestia-inspired "glass" look (frosted surfaces, capsule
+**Glass UI for Ubuntu**: a Caelestia-inspired "glass" look (frosted surfaces, capsule
 dock/panel, rounded windows, short consistent animations) for **stock Ubuntu
 GNOME Shell + Mutter**, built as user-space GNOME Shell extension(s) in GJS + St
 CSS. The look changes; the way Ubuntu *works* does not. Performance, stability,

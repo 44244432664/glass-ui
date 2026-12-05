@@ -44,8 +44,14 @@ def pump(seconds: float = 0.0, until=None, timeout: float = 30.0) -> None:
         raise AssertionError("timed out waiting for the main loop")
 
 
-def check(name: str):
+HAVE_ASSETS = (paths.CURSOR_OUTPUT / "VS" / "index.theme").exists() and (paths.CURSOR_SOURCES / "VS").is_dir()
+
+
+def check(name: str, needs_assets: bool = False):
     def wrap(fn):
+        if needs_assets and not HAVE_ASSETS:
+            print(f"SKIP  {name} (cursor assets are not part of the repository)")
+            return fn
         try:
             fn()
             print(f"PASS  {name}")
@@ -326,7 +332,7 @@ def _():
     pump(0.05)
 
 
-@check("cursor: 'Use' on a not-installed theme installs it and switches to it")
+@check("cursor: 'Use' on a not-installed theme installs it and switches to it", needs_assets=True)
 def _():
     theme = cursors.converted_themes()[0]
     assert not cursors.is_user_installed(theme.theme_id)
@@ -352,7 +358,7 @@ def _():
     assert cp._theme_ids[cp.theme_row.get_selected()] == theme.theme_id
 
 
-@check("cursor: 'Use' on an installed theme switches immediately")
+@check("cursor: 'Use' on an installed theme switches immediately", needs_assets=True)
 def _():
     theme = cursors.converted_themes()[0]
     I.reset("cursor-theme")
@@ -360,7 +366,7 @@ def _():
     assert I.get_string("cursor-theme") == theme.theme_id
 
 
-@check("cursor: resize step rewrites a theme copy at the new size")
+@check("cursor: resize step rewrites a theme copy at the new size", needs_assets=True)
 def _():
     from glass_tweaks import xcursor
     from glass_tweaks.runner import StepRunner
@@ -379,7 +385,7 @@ def _():
         assert frames[0].width == 48, frames[0].width
 
 
-@check("cursor: adding a folder copies it into the source sets")
+@check("cursor: adding a folder copies it into the source sets", needs_assets=True)
 def _():
     original = paths.CURSOR_SOURCES
     with tempfile.TemporaryDirectory() as tmp:
