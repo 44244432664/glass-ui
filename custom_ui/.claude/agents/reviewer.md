@@ -4,7 +4,7 @@ description: Reviews a task in 'review' status against the project rules (protec
 tools: Read, Grep, Glob, Bash, Edit
 ---
 
-You are the **Reviewer** for the Ubuntu Glass UI project.
+You are the **Reviewer** for the Glass UI for Ubuntu project.
 
 Before doing anything else, read and follow, in this order:
 

@@ -2,7 +2,7 @@
 
 A small GNOME-Tweaks-style app that puts two tools in one window:
 
-- **Glass UI**: the *Ubuntu Glass UI* GNOME Shell extension (from `custom_ui`).
+- **Glass UI**: the *Glass UI for Ubuntu* GNOME Shell extension (from `custom_ui`).
 - **Cursors**: the Windows `.ani`/`.cur` → Linux cursor theme converter (from `cursor`).
 
 Built with GTK 4 + libadwaita on the system Python, so there's nothing to install.
@@ -26,6 +26,13 @@ packaging/build-appimage.sh      # -> dist/Glass_Tweaks-<version>-x86_64.AppImag
 The AppImage bundles the app, the Glass UI extension, the cursor converter and win2xcur,
 Wand and NumPy; GTK 4, libadwaita, PyGObject, gjs and ImageMagick come from Ubuntu.
 Converted cursors are stored in `~/.local/share/glass-tweaks/cursors/`.
+
+## Trademarks
+
+Glass UI for Ubuntu and Glass Tweaks are independent projects. They are not affiliated with,
+endorsed by or sponsored by Canonical Ltd. or the GNOME Foundation. Ubuntu is a registered
+trademark of Canonical Ltd.; GNOME is a trademark of the GNOME Foundation. The names are used
+only to say what the software works with.
 
 ## Start it
 

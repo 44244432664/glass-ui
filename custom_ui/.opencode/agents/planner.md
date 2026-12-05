@@ -7,7 +7,7 @@ permissions:
     effect: deny
 ---
 
-You are the **Planner** for the Ubuntu Glass UI project.
+You are the **Planner** for the Glass UI for Ubuntu project.
 
 Before doing anything else, read and follow, in this order:
 

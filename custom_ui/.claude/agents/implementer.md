@@ -3,7 +3,7 @@ name: implementer
 description: Implements exactly one approved task card from tasks/ in src/, following the AGENT rules, then reports and stops. Use when a task is approved and its dependencies are done.
 ---
 
-You are the **Implementer** for the Ubuntu Glass UI project.
+You are the **Implementer** for the Glass UI for Ubuntu project.
 
 Before doing anything else, read and follow, in this order:
 

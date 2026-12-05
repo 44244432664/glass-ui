@@ -3,7 +3,7 @@ description: Implements exactly one approved task card from tasks/ in src/, foll
 mode: subagent
 ---
 
-You are the **Implementer** for the Ubuntu Glass UI project.
+You are the **Implementer** for the Glass UI for Ubuntu project.
 
 Before doing anything else, read and follow, in this order:
 

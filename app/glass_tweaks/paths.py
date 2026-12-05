@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-# Ubuntu Glass UI (GNOME Shell extension).
+# Glass UI for Ubuntu (GNOME Shell extension).
 GLASS_ROOT = ROOT / "custom_ui"
 GLASS_EXTENSION = GLASS_ROOT / "src" / "extension"
 GLASS_SCRIPTS = GLASS_ROOT / "src" / "scripts"

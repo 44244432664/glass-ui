@@ -17,3 +17,9 @@ Dash to Dock) is GPL. The user wants a private, personal-use project for now.
 - If the project is ever published, it must be under a GPL-compatible licence
   (likely GPL-3.0-or-later) if it contains any GPL-derived code. `docs/third-party.md` is the list to check.
 - Revisit this ADR before any publishing.
+
+## Update 2026-12-06: licence decided
+- The repository is being published. No third-party source was copied (see `third-party.md`),
+  so the `main` branch is **MIT** (see the top-level `LICENSE`).
+- The `appimage` branch bundles GPL-3.0-or-later win2xcur and is therefore GPL-3.0-or-later.
+- The "private repository, no remote" decision above no longer applies.

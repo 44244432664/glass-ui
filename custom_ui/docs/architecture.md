@@ -1,4 +1,4 @@
-# Architecture — Ubuntu Glass UI
+# Architecture — Glass UI for Ubuntu
 
 Status: Phase 1 implementation available for review (2026-12-04); live enable/A/B verified; visual/manual acceptance pending. Update in the same change
 that makes it wrong (`AGENT/rules/03-workflow.md` §5).
